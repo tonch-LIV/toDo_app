@@ -1,38 +1,24 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
-const useForm = (callback, defaultValues={}) => {
-
-  const [values, setValues] = useState({});
+const useForm = (callback, defaultValues = {}) => {
+  const [values, setValues] = useState(defaultValues);
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    callback({...values});
+    callback({ ...values });
   };
 
-  const handleChange = (event) => {
-    let name, value;
-    if(typeof(event) === 'object'){
-      name = event.target.name;
-      value = event.target.value;
-    } else {
-      console.log('event from slider', event)
-      // hard coded for Mantine slider functionality 
-      // change "difficulty" language if desired
-      // change name dynamically if doing stretch goal!
-      name = 'difficulty';
-      value = event;
-    }
+  const handleChange = (input) => {
+    const isSliderValue = typeof input === 'number';
+    const name = isSliderValue ? 'difficulty' : input.target.name;
+    const rawValue = isSliderValue ? input : input.target.value;
+    const value = name === 'difficulty' ? Number(rawValue) : rawValue;
 
-    if (parseInt(value)) {
-      value = parseInt(value);
-    }
-
-    setValues(values => ({ ...values, [name]: value }));
+    setValues(currentValues => ({
+      ...currentValues,
+      [name]: value,
+    }));
   };
-
-  useEffect( () => {
-    setValues( defaultValues );
-  }, [defaultValues]);
 
   return {
     handleChange,

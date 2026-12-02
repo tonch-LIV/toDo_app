@@ -5,7 +5,8 @@
 - Implementation in progress.  
 - Settings context and completed-task filtering are implemented.  
 - Context-driven pagination and the initial responsive Mantine layout are implemented.
-- Automated checks and submission preparation remain pending; difficulty sorting is optional.
+- Behavioral tests pass locally; CI, lint/build checks, and submission preparation remain pending.
+- Difficulty sorting is optional.
 
 ### UML
 
@@ -48,6 +49,25 @@ Task state and completion updates remain in `Todo`.
 Mantine `Grid` places the form beside the task list on wider screens and stacks them on narrow screens.  
 Mantine form controls use `useForm`; `List` renders task cards and pagination.  
 
+### useForm
+
+`useForm` initializes form state from default values.  
+`handleChange` preserves text fields as strings and stores difficulty as a number.  
+`handleSubmit` prevents page reload and passes a copy of the current values to `Todo.addItem`.
+
+### Testing
+
+Run `npm test -- --runInBand --coverage`.  
+Jest and React Testing Library cover context defaults, task creation, difficulty selection, completion, pending counts, and pagination.  
+Tests mount the application inside its providers and exercise child components.  
+Latest local run: seven passing tests; 100% line coverage and 95.65% branch coverage for measured source.  
+The browser entry point is excluded from coverage; `jest.config.cjs`.
+
+### Continuous Integration
+
+Pushes and pull requests trigger dependency installation and Jest tests with coverage on GitHub Actions; `.github/workflows/test.yml`.  
+First GitHub run pending verification.
+
 ## Changelog
 
 - replaced starter application files with class starter code; `src/`.
@@ -57,3 +77,5 @@ Mantine form controls use `useForm`; `List` renders task cards and pagination.
 - added display settings context and completed-task filtering; `SettingsProvider`, `List`.
 - added three-task pagination and Mantine setup; `List`, `main.jsx`.
 - added responsive layout, form controls, and task cards; `App`, `Header`, `Footer`, `Todo`, `List`.
+- corrected task updates, pending counts, and form values; added behavioral tests; `Todo`, `useForm`, `Todo.test.jsx`.
+- configured automated tests on pushes and pull requests; `.github/workflows/test.yml`.

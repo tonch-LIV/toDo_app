@@ -13,42 +13,30 @@ const Todo = () => {
     difficulty: 4,
   });
   const [list, setList] = useState([]);
-  const [incomplete, setIncomplete] = useState([]);
+  const incomplete = list.filter(item => !item.complete).length;
   const { handleChange, handleSubmit } = useForm(addItem, defaultValues);
 
   function addItem(item) {
-    item.id = uuid();
-    item.complete = false;
-    console.log(item);
-    setList([...list, item]);
-  }
+    const newItem = {
+      ...item,
+      id: uuid(),
+      complete: false,
+    };
 
-  function deleteItem(id) {
-    const items = list.filter( item => item.id !== id );
-    setList(items);
+    setList(currentList => [...currentList, newItem]);
   }
 
   function toggleComplete(id) {
-
-    const items = list.map( item => {
-      if ( item.id === id ) {
-        item.complete = ! item.complete;
-      }
-      return item;
-    });
-
-    setList(items);
-
+    setList(currentList => currentList.map(item => (
+      item.id === id
+        ? { ...item, complete: !item.complete }
+        : item
+    )));
   }
 
   useEffect(() => {
-    let incompleteCount = list.filter(item => !item.complete).length;
-    setIncomplete(incompleteCount);
     document.title = `To Do List: ${incomplete}`;
-    // linter will want 'incomplete' added to dependency array unnecessarily. 
-    // disable code used to avoid linter warning 
-    // eslint-disable-next-line react-hooks/exhaustive-deps 
-  }, [list]);  
+  }, [incomplete]);  
 
   return (
     <>
@@ -94,7 +82,7 @@ const Todo = () => {
                     Difficulty
                   </Text>
                   <Slider
-                    aria-label="Difficulty"
+                    thumbLabel="Difficulty"
                     name="difficulty"
                     min={1}
                     max={5}
