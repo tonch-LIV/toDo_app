@@ -4,7 +4,8 @@
 
 - Implementation in progress.  
 - Settings context and completed-task filtering are implemented.  
-- Context-driven pagination is implemented; layout styling and optional difficulty sorting remain pending.
+- Context-driven pagination and the initial responsive Mantine layout are implemented.
+- Automated checks and submission preparation remain pending; difficulty sorting is optional.
 
 ### UML
 
@@ -41,6 +42,12 @@ flowchart TD
 Completing the final task on a page keeps the selection valid.  
 Task state and completion updates remain in `Todo`.
 
+### Layout
+
+`App` composes `Header`, `Todo`, and `Footer`.  
+Mantine `Grid` places the form beside the task list on wider screens and stacks them on narrow screens.  
+Mantine form controls use `useForm`; `List` renders task cards and pagination.  
+
 ## Changelog
 
 - replaced starter application files with class starter code; `src/`.
@@ -49,3 +56,4 @@ Task state and completion updates remain in `Todo`.
 - confirmed starter application loads and adds a task; `npm run dev`;
 - added display settings context and completed-task filtering; `SettingsProvider`, `List`.
 - added three-task pagination and Mantine setup; `List`, `main.jsx`.
+- added responsive layout, form controls, and task cards; `App`, `Header`, `Footer`, `Todo`, `List`.

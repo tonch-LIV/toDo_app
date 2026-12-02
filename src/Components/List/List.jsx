@@ -1,5 +1,5 @@
 import { useContext, useState } from 'react';
-import { Pagination } from '@mantine/core';
+import { Button, Card, Group, Pagination, Text } from '@mantine/core';
 import { SettingsContext } from '../../Context/Settings/SettingsContext';
 
 export default function List({ items, onToggle }) {
@@ -29,18 +29,39 @@ export default function List({ items, onToggle }) {
   return (
     <>
       {pageItems.map(item => (
-        <div key={item.id}>
-          <p>{item.text}</p>
-          <p><small>Assigned to: {item.assignee}</small></p>
-          <p><small>Difficulty: {item.difficulty}</small></p>
-          <button
-            type="button"
-            onClick={() => onToggle(item.id)}
-          >
-            Complete: {item.complete.toString()}
-          </button>
-          <hr />
-        </div>
+        <Card
+          component="article"
+          key={item.id}
+          withBorder
+          shadow="sm"
+          padding="sm"
+          radius="sm"
+          mb="sm"
+        >
+          <Card.Section withBorder inheritPadding py="xs">
+            <Group gap="sm">
+              <Button
+                type="button"
+                size="compact-xs"
+                radius="xl"
+                color={item.complete ? 'gray' : 'green'}
+                aria-label={`Mark ${item.text} ${item.complete ? 'incomplete' : 'complete'}`}
+                onClick={() => onToggle(item.id)}
+              >
+                {item.complete ? 'Complete' : 'Pending'}
+              </Button>
+
+              <Text size="sm">
+                {item.assignee || 'Unassigned'}
+              </Text>
+            </Group>
+          </Card.Section>
+
+          <Text mt="sm">{item.text}</Text>
+          <Text size="xs" ta="right" mt="md">
+            Difficulty: {item.difficulty}
+          </Text>
+        </Card>
       ))}
       {totalPages > 1 && (
         <Pagination

@@ -1,4 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import {
+  Box, Button, Grid, Paper, Slider, Stack, Text, TextInput, Title,
+} from '@mantine/core';
 import useForm from '../../hooks/form';
 import List from '../List/List';
 
@@ -49,36 +52,70 @@ const Todo = () => {
 
   return (
     <>
-      <header data-testid="todo-header">
-        <h1 data-testid="todo-h1">To Do List: {incomplete} items pending</h1>
-      </header>
+      <Box
+        component="header"
+        bg="dark.7"
+        c="white"
+        p="md"
+        mb="lg"
+        data-testid="todo-header"
+      >
+        <Title order={1} size="h3" data-testid="todo-h1">
+          To Do List: {incomplete} items pending
+        </Title>
+      </Box>
 
-      <form onSubmit={handleSubmit}>
+      <Grid gap="md">
+        <Grid.Col span={{ base: 12, sm: 4 }}>
+          <Paper withBorder p="sm" radius="sm">
+            <form onSubmit={handleSubmit}>
+              <Stack gap="md">
+                <Title order={2} size="h4">
+                  Add To Do Item
+                </Title>
 
-        <h2>Add To Do Item</h2>
+                <TextInput
+                  label="To Do Item"
+                  name="text"
+                  placeholder="Item Details"
+                  onChange={handleChange}
+                  required
+                />
 
-        <label>
-          <span>To Do Item</span>
-          <input onChange={handleChange} name="text" type="text" placeholder="Item Details" />
-        </label>
+                <TextInput
+                  label="Assigned To"
+                  name="assignee"
+                  placeholder="Assignee Name"
+                  onChange={handleChange}
+                />
 
-        <label>
-          <span>Assigned To</span>
-          <input onChange={handleChange} name="assignee" type="text" placeholder="Assignee Name" />
-        </label>
+                <div>
+                  <Text size="sm" fw={500} mb="xs">
+                    Difficulty
+                  </Text>
+                  <Slider
+                    aria-label="Difficulty"
+                    name="difficulty"
+                    min={1}
+                    max={5}
+                    step={1}
+                    defaultValue={defaultValues.difficulty}
+                    onChange={handleChange}
+                  />
+                </div>
 
-        <label>
-          <span>Difficulty</span>
-          <input onChange={handleChange} defaultValue={defaultValues.difficulty} type="range" min={1} max={5} name="difficulty" />
-        </label>
+                <Button type="submit" style={{ alignSelf: 'flex-start' }}>
+                  Add Item
+                </Button>
+              </Stack>
+            </form>
+          </Paper>
+        </Grid.Col>
 
-        <label>
-          <button type="submit">Add Item</button>
-        </label>
-      </form>
-
-      <List items={list} onToggle={toggleComplete} />
-
+        <Grid.Col span={{ base: 12, sm: 8 }}>
+          <List items={list} onToggle={toggleComplete} />
+        </Grid.Col>
+      </Grid>
     </>
   );
 };
