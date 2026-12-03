@@ -126,19 +126,32 @@ Phase 2 checks cover draft versus applied preferences, local-storage save and re
 
 ## Phase 3 — Login and Authorization
 
-Functional authentication practice is implemented; `AuthProvider`, `Login`, `Auth`.  
-Todo integration, account registration, permission-controlled actions, and automated authentication tests remain pending.
+Functional authentication is integrated with the todo application; `AuthProvider`, `Login`, `Auth`.  
+Read, create, update, and delete capabilities control task access and actions; `Todo`, `TaskForm`, `List`.  
+Account registration and automated authentication tests remain pending.
 
 ### UML
 
 ```mermaid
 flowchart TD
-  Entry["practice/main.jsx"] --> Provider["AuthProvider"]
+  Main["src/main.jsx"] --> Provider["AuthProvider"]
+  PracticeEntry["practice/main.jsx"] --> Provider
   Provider --> Practice["AuthPractice"]
-  Practice --> Login["Login: credentials or logout"]
-  Practice --> Auth["Auth: login and capability checks"]
-  Login -->|"login / logout"| Provider
-  Provider -->|"user, loggedIn, can"| Auth
+  Provider --> Settings["SettingsProvider"]
+  Settings --> App["App: selected view"]
+  App --> Header["Header and Login"]
+  App --> Todo["Todo: task state and guarded handlers"]
+  App --> Preferences["SettingsForm: authenticated access"]
+
+  Todo --> Create["Auth: create"]
+  Create --> Form["TaskForm: form state"]
+  Todo --> List["List: Auth read, filtering, pagination"]
+  List --> Update["Auth: update"]
+  List --> Delete["Auth: delete"]
+
+  Header -->|"login / logout"| Provider
+  Provider -.->|"user, loggedIn, can"| Todo
+  Provider -.->|"permissions"| List
   Provider <-->|"save, restore, remove token"| Cookie["Cookie: todo-auth"]
 ```
 
@@ -146,6 +159,14 @@ flowchart TD
 
 Demonstration accounts exercise separate read, create, update, and delete capabilities; `demoUsers.js`.  
 Browser verification covers invalid credentials, role visibility, cookie restoration, and logout; `auth-practice.html`.
+
+### Todo Access
+
+Task state remains in memory across navigation and account changes; `Todo`.  
+Logout removes protected content and clears the add-item form; `Auth`, `TaskForm`.  
+A full page reload clears task data; `Todo`.  
+The existing 14 behavioral tests pass with an administrator session; `Todo.test.jsx`.  
+The main layout uses an indigo theme, rounded panels, and permission-aware task controls; `main.jsx`, `App`, `Header`, `List`.
 
 ## Changelog
 
@@ -163,3 +184,4 @@ Browser verification covers invalid credentials, role visibility, cookie restora
 - added editable preferences and local-storage persistence; `SettingsProvider`, `SettingsForm`, `Header`, `App`.
 - added Phase 2 settings behavior tests; `Todo.test.jsx`.
 - added functional login, cookie-backed sessions, and capability-based practice content; `AuthProvider`, `Login`, `Auth`, `auth-practice.html`.
+- integrated authenticated task access, guarded mutations, deletion, and refreshed layout; `App`, `Header`, `Todo`, `TaskForm`, `List`.

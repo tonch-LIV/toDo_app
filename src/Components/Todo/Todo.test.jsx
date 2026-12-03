@@ -6,6 +6,9 @@ import { MantineProvider } from '@mantine/core';
 import App from '../../App';
 import SettingsProvider from '../../Context/Settings/Settings';
 import { SettingsContext } from '../../Context/Settings/SettingsContext';
+import Cookies from 'js-cookie';
+import AuthProvider from '../../Context/Auth/Auth';
+import { demoUsers } from '../../Context/Auth/demoUsers';
 
 jest.mock('uuid', () => {
   let nextId = 0;
@@ -16,6 +19,7 @@ jest.mock('uuid', () => {
 
 beforeEach(() => {
   localStorage.removeItem('todo-settings');
+  Cookies.set('todo-auth', demoUsers.admin.token, { path: '/' });
 });
 
 function renderApplication(settings) {
@@ -32,7 +36,9 @@ function renderApplication(settings) {
   return render(
     <StrictMode>
       <MantineProvider env="test">
-        {content}
+        <AuthProvider>
+          {content}
+        </AuthProvider>
       </MantineProvider>
     </StrictMode>
   );
