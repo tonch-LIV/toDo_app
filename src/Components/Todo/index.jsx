@@ -1,22 +1,23 @@
-import { useEffect, useState } from 'react';
-import {
-  Box, Button, Grid, Paper, Slider, Stack, Text, TextInput, Title,
-} from '@mantine/core';
-import useForm from '../../hooks/form';
+import { useContext, useEffect, useState } from 'react';
+import { Box, Grid, Paper, Stack, Text, Title } from '@mantine/core';
+import { v4 as uuid } from 'uuid';
+import { AuthContext } from '../../Context/Auth/AuthContext';
+import Auth from '../Auth/Auth';
+import TaskForm from '../TaskForm/TaskForm';
 import List from '../List/List';
 
-import { v4 as uuid } from 'uuid';
-
-const Todo = () => {
-
-  const [defaultValues] = useState({
-    difficulty: 4,
-  });
+export default function Todo() {
   const [list, setList] = useState([]);
+  const { can } = useContext(AuthContext);
+  const canRead = can('read');
+  const canCreate = can('create');
   const incomplete = list.filter(item => !item.complete).length;
-  const { handleChange, handleSubmit } = useForm(addItem, defaultValues);
 
   function addItem(item) {
+    if (!can('create')) {
+      return;
+    }
+
     const newItem = {
       ...item,
       id: uuid(),
@@ -27,6 +28,10 @@ const Todo = () => {
   }
 
   function toggleComplete(id) {
+    if (!can('update')) {
+      return;
+    }
+
     setList(currentList => currentList.map(item => (
       item.id === id
         ? { ...item, complete: !item.complete }
@@ -34,78 +39,59 @@ const Todo = () => {
     )));
   }
 
+  function deleteItem(id) {
+    if (!can('delete')) {
+      return;
+    }
+
+    setList(currentList => currentList.filter(item => item.id !== id));
+  }
+
   useEffect(() => {
-    document.title = `To Do List: ${incomplete}`;
-  }, [incomplete]);  
+    document.title = canRead
+      ? `To Do List: ${incomplete}`
+      : 'To Do Workspace';
+  }, [canRead, incomplete]);
 
   return (
-    <>
-      <Box
-        component="header"
-        bg="dark.7"
-        c="white"
-        p="md"
-        mb="lg"
-        data-testid="todo-header"
-      >
-        <Title order={1} size="h3" data-testid="todo-h1">
-          To Do List: {incomplete} items pending
-        </Title>
-      </Box>
+    <Auth>
+      <Stack gap="lg">
+        <Box component="header" data-testid="todo-header">
+          <Text size="sm" fw={600} c="indigo">
+            YOUR WORKSPACE
+          </Text>
 
-      <Grid gap="md">
-        <Grid.Col span={{ base: 12, sm: 4 }}>
-          <Paper withBorder p="sm" radius="sm">
-            <form onSubmit={handleSubmit}>
-              <Stack gap="md">
-                <Title order={2} size="h4">
-                  Add To Do Item
-                </Title>
+          <Title order={1} size="h2" mt="xs" data-testid="todo-h1">
+            {canRead
+              ? `To Do List: ${incomplete} items pending`
+              : 'Your workspace'}
+          </Title>
 
-                <TextInput
-                  label="To Do Item"
-                  name="text"
-                  placeholder="Item Details"
-                  onChange={handleChange}
-                  required
-                />
+          <Text c="dimmed" mt="xs">
+            Keep work moving, one task at a time.
+          </Text>
+        </Box>
 
-                <TextInput
-                  label="Assigned To"
-                  name="assignee"
-                  placeholder="Assignee Name"
-                  onChange={handleChange}
-                />
+        <Grid gap="lg">
+          <Auth capability="create">
+            <Grid.Col span={{ base: 12, sm: canRead ? 4 : 12 }}>
+              <Paper withBorder radius="lg" shadow="xs" p="lg">
+                <TaskForm onAdd={addItem} />
+              </Paper>
+            </Grid.Col>
+          </Auth>
 
-                <div>
-                  <Text size="sm" fw={500} mb="xs">
-                    Difficulty
-                  </Text>
-                  <Slider
-                    thumbLabel="Difficulty"
-                    name="difficulty"
-                    min={1}
-                    max={5}
-                    step={1}
-                    defaultValue={defaultValues.difficulty}
-                    onChange={handleChange}
-                  />
-                </div>
-
-                <Button type="submit" style={{ alignSelf: 'flex-start' }}>
-                  Add Item
-                </Button>
-              </Stack>
-            </form>
-          </Paper>
-        </Grid.Col>
-
-        <Grid.Col span={{ base: 12, sm: 8 }}>
-          <List items={list} onToggle={toggleComplete} />
-        </Grid.Col>
-      </Grid>
-    </>
+          {canRead && (
+            <Grid.Col span={{ base: 12, sm: canCreate ? 8 : 12 }}>
+              <List
+                items={list}
+                onToggle={toggleComplete}
+                onDelete={deleteItem}
+              />
+            </Grid.Col>
+          )}
+        </Grid>
+      </Stack>
+    </Auth>
   );
-};
-
-export default Todo;
+}

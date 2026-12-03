@@ -124,6 +124,78 @@ Phase 2 checks cover draft versus applied preferences, local-storage save and re
 - [Assignment branch README](https://github.com/tonch-LIV/toDo_app/blob/context-methods/README.md)
 - [GitHub Actions](https://github.com/tonch-LIV/toDo_app/actions)
 
+## Phase 3 — Login and Authorization
+
+Functional authentication is integrated with the todo application; `AuthProvider`, `Login`, `Auth`.  
+Read, create, update, and delete capabilities control task access and actions; `Todo`, `TaskForm`, `List`.  
+Simulated account registration is implemented; `accounts.js`, `AuthProvider`, `Login`.  
+All 38 tests, lint, and production build pass locally and in GitHub Actions; `.github/workflows/test.yml`.
+
+### UML
+
+```mermaid
+flowchart TD
+  Main["src/main.jsx"] --> Provider["AuthProvider"]
+  PracticeEntry["practice/main.jsx"] --> Provider
+  Provider --> Practice["AuthPractice"]
+  Provider --> Settings["SettingsProvider"]
+  Settings --> App["App: selected view"]
+  App --> Header["Header and Login"]
+  App --> Todo["Todo: task state and guarded handlers"]
+  App --> Preferences["SettingsForm: authenticated access"]
+
+  Todo --> Create["Auth: create"]
+  Create --> Form["TaskForm: form state"]
+  Todo --> List["List: Auth read, filtering, pagination"]
+  List --> Update["Auth: update"]
+  List --> Delete["Auth: delete"]
+
+  App --> Login["Login: sign-in and registration"]
+  Login -->|"login / register"| Provider
+  Header -->|"login / logout"| Provider
+  Provider --> Accounts["accounts.js: simulated account registry"]
+  Accounts <-->|"JSON records with password hashes"| Registry["localStorage: todo-accounts"]
+  Provider -.->|"user, loggedIn, can"| Todo
+  Provider -.->|"permissions"| List
+  Provider <-->|"save, restore, remove token"| Cookie["Cookie: todo-auth"]
+```
+
+### Authentication Practice
+
+Demonstration accounts exercise separate read, create, update, and delete capabilities; `demoUsers.js`.  
+Browser verification covers invalid credentials, role visibility, cookie restoration, and logout; `auth-practice.html`.
+
+### Todo Access
+
+Task state remains in memory across navigation and account changes; `Todo`.  
+Logout removes protected content and clears the add-item form; `Auth`, `TaskForm`.  
+A full page reload clears task data; `Todo`.  
+The existing 14 behavioral tests pass with an administrator session; `Todo.test.jsx`.  
+The main layout uses an indigo theme, rounded panels, and permission-aware task controls; `main.jsx`, `App`, `Header`, `List`.
+
+### Registration
+
+New accounts receive read-only access and are logged in after registration; `AuthProvider.register`.  
+Usernames are normalized and checked for duplicates; `createRegisteredAccount`.  
+Registered accounts persist locally with bcrypt password hashes; `accounts.js`, `todo-accounts`.  
+Cookie restoration and later login support registered accounts; `AuthProvider`, `Login`.  
+Authentication remains a browser-local simulation; server-side account management is outside this lab implementation.
+
+### Phase 3 Testing
+
+Application tests mount real authentication and settings providers; `auth.test.jsx`.  
+Behavioral coverage includes login failures, session restoration, logout, role permissions, deletion, registration, and invalid saved accounts; `auth.test.jsx`.  
+Account validation covers password limits and duplicate registration; `accounts.test.js`.  
+Tests retain real bcrypt hashing and mock UUID generation; `auth.test.jsx`, `accounts.test.js`.  
+The combined suite contains 38 tests across three suites; `npm test -- --runInBand --coverage`.  
+Latest local coverage: 95.45% lines, 94.61% branches, and 100% functions.
+
+### Phase 3 Submission Links
+
+- [Pull request: Login and authorization](https://github.com/tonch-LIV/toDo_app/pull/3)
+- [Assignment branch README](https://github.com/tonch-LIV/toDo_app/blob/auth/README.md)
+- [GitHub Actions](https://github.com/tonch-LIV/toDo_app/actions)
+
 ## Changelog
 
 - replaced starter application files with class starter code; `src/`.
@@ -139,3 +211,7 @@ Phase 2 checks cover draft versus applied preferences, local-storage save and re
 - added lint and production build checks to CI; `.github/workflows/test.yml`.
 - added editable preferences and local-storage persistence; `SettingsProvider`, `SettingsForm`, `Header`, `App`.
 - added Phase 2 settings behavior tests; `Todo.test.jsx`.
+- added functional login, cookie-backed sessions, and capability-based practice content; `AuthProvider`, `Login`, `Auth`, `auth-practice.html`.
+- integrated authenticated task access, guarded mutations, deletion, and refreshed layout; `App`, `Header`, `Todo`, `TaskForm`, `List`.
+- added simulated registration, persisted password hashes, and registered-account login; `accounts.js`, `AuthProvider`, `Login`.
+- added automated authentication journeys, role checks, and account-validation tests; `auth.test.jsx`, `accounts.test.js`.
