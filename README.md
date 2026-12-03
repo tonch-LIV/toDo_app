@@ -85,7 +85,7 @@ No vulnerabilities reported with development dependencies omitted; `npm audit --
 ## Phase 2 — Context Behaviors
 
 Settings editing, the applied-settings summary, and local-storage persistence are implemented.  
-Phase 2 automated tests remain pending.
+Phase 2 behavioral tests, lint, and production build pass locally; GitHub Actions verification remains pending.
 
 ### UML
 
@@ -113,6 +113,11 @@ flowchart TD
 The provider saves preferences under `todo-settings` and restores valid saved values on mount.  
 `List` consumes the updated context for filtering and pagination.
 
+### Phase 2 Testing
+
+The combined suite contains 14 tests.  
+Phase 2 checks cover draft versus applied preferences, local-storage save and restoration, completed-item visibility, page-size changes, navigation, and invalid saved preferences; `Todo.test.jsx`.
+
 ## Changelog
 
 - replaced starter application files with class starter code; `src/`.
@@ -127,3 +132,4 @@ The provider saves preferences under `todo-settings` and restores valid saved va
 - excluded generated coverage reports from linting; `eslint.config.js`.
 - added lint and production build checks to CI; `.github/workflows/test.yml`.
 - added editable preferences and local-storage persistence; `SettingsProvider`, `SettingsForm`, `Header`, `App`.
+- added Phase 2 settings behavior tests; `Todo.test.jsx`.
