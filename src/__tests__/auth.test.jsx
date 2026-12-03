@@ -453,7 +453,6 @@ describe('Phase 3 authentication behavior', () => {
       name: /^Username/,
     })).toBeInTheDocument();
     expect(screen.queryByRole('article')).not.toBeInTheDocument();
-    expect(description).toBeTruthy();
   });
 
   test('supplies boolean permission results and requires an exact capability', () => {

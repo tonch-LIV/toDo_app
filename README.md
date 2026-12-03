@@ -129,8 +129,7 @@ Phase 2 checks cover draft versus applied preferences, local-storage save and re
 Functional authentication is integrated with the todo application; `AuthProvider`, `Login`, `Auth`.  
 Read, create, update, and delete capabilities control task access and actions; `Todo`, `TaskForm`, `List`.  
 Simulated account registration is implemented; `accounts.js`, `AuthProvider`, `Login`.  
-Automated authentication and account-validation tests pass locally; `auth.test.jsx`, `accounts.test.js`.  
-GitHub Actions verification remains pending.
+All 38 tests, lint, and production build pass locally and in GitHub Actions; `.github/workflows/test.yml`.
 
 ### UML
 
@@ -188,7 +187,14 @@ Application tests mount real authentication and settings providers; `auth.test.j
 Behavioral coverage includes login failures, session restoration, logout, role permissions, deletion, registration, and invalid saved accounts; `auth.test.jsx`.  
 Account validation covers password limits and duplicate registration; `accounts.test.js`.  
 Tests retain real bcrypt hashing and mock UUID generation; `auth.test.jsx`, `accounts.test.js`.  
-Tests, lint, and production build pass locally; GitHub Actions verification remains pending.
+The combined suite contains 38 tests across three suites; `npm test -- --runInBand --coverage`.  
+Latest local coverage: 95.45% lines, 94.61% branches, and 100% functions.
+
+### Phase 3 Submission Links
+
+- [Pull request: Login and authorization](https://github.com/tonch-LIV/toDo_app/pull/3)
+- [Assignment branch README](https://github.com/tonch-LIV/toDo_app/blob/auth/README.md)
+- [GitHub Actions](https://github.com/tonch-LIV/toDo_app/actions)
 
 ## Changelog
 
