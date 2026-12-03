@@ -13,6 +13,7 @@
   "dependencies": {
     "@mantine/core": "^9.8.3",
     "@mantine/hooks": "^9.8.3",
+    "bcryptjs": "^3.0.3",
     "js-cookie": "^3.0.8",
     "jwt-decode": "^4.0.0",
     "react": "^19.3.1",

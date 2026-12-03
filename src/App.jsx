@@ -32,10 +32,10 @@ export default function App() {
             <Stack gap="lg">
               <div>
                 <Title order={1} size="h2">
-                  Welcome back
+                  Your workspace starts here
                 </Title>
                 <Text c="dimmed" mt="xs">
-                  Log in to manage tasks and your preferences.
+                  Log in or create an account to get started.
                 </Text>
               </div>
 

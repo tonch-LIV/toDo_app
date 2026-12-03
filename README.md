@@ -128,7 +128,8 @@ Phase 2 checks cover draft versus applied preferences, local-storage save and re
 
 Functional authentication is integrated with the todo application; `AuthProvider`, `Login`, `Auth`.  
 Read, create, update, and delete capabilities control task access and actions; `Todo`, `TaskForm`, `List`.  
-Account registration and automated authentication tests remain pending.
+Simulated account registration is implemented; `accounts.js`, `AuthProvider`, `Login`.  
+Automated authentication tests remain pending.
 
 ### UML
 
@@ -149,8 +150,11 @@ flowchart TD
   List --> Update["Auth: update"]
   List --> Delete["Auth: delete"]
 
+  App --> Login["Login: sign-in and registration"]
+  Login -->|"login / register"| Provider
   Header -->|"login / logout"| Provider
-  Provider -.->|"user, loggedIn, can"| Todo
+  Provider --> Accounts["accounts.js: simulated account registry"]
+  Accounts <-->|"JSON records with password hashes"| Registry["localStorage: todo-accounts"]  Provider -.->|"user, loggedIn, can"| Todo
   Provider -.->|"permissions"| List
   Provider <-->|"save, restore, remove token"| Cookie["Cookie: todo-auth"]
 ```
@@ -167,6 +171,14 @@ Logout removes protected content and clears the add-item form; `Auth`, `TaskForm
 A full page reload clears task data; `Todo`.  
 The existing 14 behavioral tests pass with an administrator session; `Todo.test.jsx`.  
 The main layout uses an indigo theme, rounded panels, and permission-aware task controls; `main.jsx`, `App`, `Header`, `List`.
+
+### Registration
+
+New accounts receive read-only access and are logged in after registration; `AuthProvider.register`.  
+Usernames are normalized and checked for duplicates; `createRegisteredAccount`.  
+Registered accounts persist locally with bcrypt password hashes; `accounts.js`, `todo-accounts`.  
+Cookie restoration and later login support registered accounts; `AuthProvider`, `Login`.  
+Authentication remains a browser-local simulation; server-side account management is outside this lab implementation.
 
 ## Changelog
 
@@ -185,3 +197,4 @@ The main layout uses an indigo theme, rounded panels, and permission-aware task 
 - added Phase 2 settings behavior tests; `Todo.test.jsx`.
 - added functional login, cookie-backed sessions, and capability-based practice content; `AuthProvider`, `Login`, `Auth`, `auth-practice.html`.
 - integrated authenticated task access, guarded mutations, deletion, and refreshed layout; `App`, `Header`, `Todo`, `TaskForm`, `List`.
+- added simulated registration, persisted password hashes, and registered-account login; `accounts.js`, `AuthProvider`, `Login`.
