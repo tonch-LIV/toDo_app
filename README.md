@@ -2,13 +2,12 @@
 
 ## Phase 1 Architecture
 
-- Implementation in progress.  
-- Settings context and completed-task filtering are implemented.  
+- Phase 1 implementation is complete.
+- Settings context provides the required defaults; completed tasks are hidden.
 - Context-driven pagination and the initial responsive Mantine layout are implemented.
-- Behavioral tests pass locally and in GitHub Actions; lint and production build pass locally.
-- CI verification of lint/build and submission preparation remain pending.
+- Seven behavioral tests, lint, and production build pass locally and in GitHub Actions.
 - Dependency review identified 18 moderate findings in development tooling; remediation is deferred.
-- Difficulty sorting is optional.
+- Difficulty sorting remains an unimplemented stretch goal.
 
 ### UML
 
@@ -69,13 +68,19 @@ The browser entry point is excluded from coverage; `jest.config.cjs`.
 
 Pushes and pull requests trigger dependency installation, linting,
 a production build, and Jest tests with coverage; `.github/workflows/test.yml`.  
-GitHub Actions passed for commit `fea9e1f`; `.github/workflows/test.yml`.
+Lint, production build, and seven behavioral tests passed for commit `1874322`; `.github/workflows/test.yml`.
 
 ### Dependency Review
 
 `npm audit` reports 18 moderate findings through Jest and coverage dependencies, including `glob` and `minimatch`.  
 Dependency remediation remains follow-up work; `package-lock.json`.  
 No vulnerabilities reported with development dependencies omitted; `npm audit --omit=dev`.
+
+### Phase 1 Submission Links
+
+- [Pull request: Context settings](https://github.com/tonch-LIV/toDo_app/pull/1)
+- [Assignment branch README](https://github.com/tonch-LIV/toDo_app/blob/context-settings/README.md)
+- [GitHub Actions](https://github.com/tonch-LIV/toDo_app/actions)
 
 ## Changelog
 
