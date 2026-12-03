@@ -124,6 +124,29 @@ Phase 2 checks cover draft versus applied preferences, local-storage save and re
 - [Assignment branch README](https://github.com/tonch-LIV/toDo_app/blob/context-methods/README.md)
 - [GitHub Actions](https://github.com/tonch-LIV/toDo_app/actions)
 
+## Phase 3 — Login and Authorization
+
+Functional authentication practice is implemented; `AuthProvider`, `Login`, `Auth`.  
+Todo integration, account registration, permission-controlled actions, and automated authentication tests remain pending.
+
+### UML
+
+```mermaid
+flowchart TD
+  Entry["practice/main.jsx"] --> Provider["AuthProvider"]
+  Provider --> Practice["AuthPractice"]
+  Practice --> Login["Login: credentials or logout"]
+  Practice --> Auth["Auth: login and capability checks"]
+  Login -->|"login / logout"| Provider
+  Provider -->|"user, loggedIn, can"| Auth
+  Provider <-->|"save, restore, remove token"| Cookie["Cookie: todo-auth"]
+```
+
+### Authentication Practice
+
+Demonstration accounts exercise separate read, create, update, and delete capabilities; `demoUsers.js`.  
+Browser verification covers invalid credentials, role visibility, cookie restoration, and logout; `auth-practice.html`.
+
 ## Changelog
 
 - replaced starter application files with class starter code; `src/`.
@@ -139,3 +162,4 @@ Phase 2 checks cover draft versus applied preferences, local-storage save and re
 - added lint and production build checks to CI; `.github/workflows/test.yml`.
 - added editable preferences and local-storage persistence; `SettingsProvider`, `SettingsForm`, `Header`, `App`.
 - added Phase 2 settings behavior tests; `Todo.test.jsx`.
+- added functional login, cookie-backed sessions, and capability-based practice content; `AuthProvider`, `Login`, `Auth`, `auth-practice.html`.
