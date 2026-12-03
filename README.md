@@ -5,7 +5,9 @@
 - Implementation in progress.  
 - Settings context and completed-task filtering are implemented.  
 - Context-driven pagination and the initial responsive Mantine layout are implemented.
-- Behavioral tests pass locally; CI, lint/build checks, and submission preparation remain pending.
+- Behavioral tests pass locally and in GitHub Actions; lint and production build pass locally.
+- CI verification of lint/build and submission preparation remain pending.
+- Dependency review identified 18 moderate findings in development tooling; remediation is deferred.
 - Difficulty sorting is optional.
 
 ### UML
@@ -65,8 +67,15 @@ The browser entry point is excluded from coverage; `jest.config.cjs`.
 
 ### Continuous Integration
 
-Pushes and pull requests trigger dependency installation and Jest tests with coverage on GitHub Actions; `.github/workflows/test.yml`.  
-First GitHub run pending verification.
+Pushes and pull requests trigger dependency installation, linting,
+a production build, and Jest tests with coverage; `.github/workflows/test.yml`.  
+GitHub Actions passed for commit `fea9e1f`; `.github/workflows/test.yml`.
+
+### Dependency Review
+
+`npm audit` reports 18 moderate findings through Jest and coverage dependencies, including `glob` and `minimatch`.  
+Dependency remediation remains follow-up work; `package-lock.json`.  
+No vulnerabilities reported with development dependencies omitted; `npm audit --omit=dev`.
 
 ## Changelog
 
@@ -79,3 +88,5 @@ First GitHub run pending verification.
 - added responsive layout, form controls, and task cards; `App`, `Header`, `Footer`, `Todo`, `List`.
 - corrected task updates, pending counts, and form values; added behavioral tests; `Todo`, `useForm`, `Todo.test.jsx`.
 - configured automated tests on pushes and pull requests; `.github/workflows/test.yml`.
+- excluded generated coverage reports from linting; `eslint.config.js`.
+- added lint and production build checks to CI; `.github/workflows/test.yml`.
