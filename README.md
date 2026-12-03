@@ -129,7 +129,8 @@ Phase 2 checks cover draft versus applied preferences, local-storage save and re
 Functional authentication is integrated with the todo application; `AuthProvider`, `Login`, `Auth`.  
 Read, create, update, and delete capabilities control task access and actions; `Todo`, `TaskForm`, `List`.  
 Simulated account registration is implemented; `accounts.js`, `AuthProvider`, `Login`.  
-Automated authentication tests remain pending.
+Automated authentication and account-validation tests pass locally; `auth.test.jsx`, `accounts.test.js`.  
+GitHub Actions verification remains pending.
 
 ### UML
 
@@ -154,7 +155,8 @@ flowchart TD
   Login -->|"login / register"| Provider
   Header -->|"login / logout"| Provider
   Provider --> Accounts["accounts.js: simulated account registry"]
-  Accounts <-->|"JSON records with password hashes"| Registry["localStorage: todo-accounts"]  Provider -.->|"user, loggedIn, can"| Todo
+  Accounts <-->|"JSON records with password hashes"| Registry["localStorage: todo-accounts"]
+  Provider -.->|"user, loggedIn, can"| Todo
   Provider -.->|"permissions"| List
   Provider <-->|"save, restore, remove token"| Cookie["Cookie: todo-auth"]
 ```
@@ -180,6 +182,14 @@ Registered accounts persist locally with bcrypt password hashes; `accounts.js`, 
 Cookie restoration and later login support registered accounts; `AuthProvider`, `Login`.  
 Authentication remains a browser-local simulation; server-side account management is outside this lab implementation.
 
+### Phase 3 Testing
+
+Application tests mount real authentication and settings providers; `auth.test.jsx`.  
+Behavioral coverage includes login failures, session restoration, logout, role permissions, deletion, registration, and invalid saved accounts; `auth.test.jsx`.  
+Account validation covers password limits and duplicate registration; `accounts.test.js`.  
+Tests retain real bcrypt hashing and mock UUID generation; `auth.test.jsx`, `accounts.test.js`.  
+Tests, lint, and production build pass locally; GitHub Actions verification remains pending.
+
 ## Changelog
 
 - replaced starter application files with class starter code; `src/`.
@@ -198,3 +208,4 @@ Authentication remains a browser-local simulation; server-side account managemen
 - added functional login, cookie-backed sessions, and capability-based practice content; `AuthProvider`, `Login`, `Auth`, `auth-practice.html`.
 - integrated authenticated task access, guarded mutations, deletion, and refreshed layout; `App`, `Header`, `Todo`, `TaskForm`, `List`.
 - added simulated registration, persisted password hashes, and registered-account login; `accounts.js`, `AuthProvider`, `Login`.
+- added automated authentication journeys, role checks, and account-validation tests; `auth.test.jsx`, `accounts.test.js`.
