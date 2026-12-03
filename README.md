@@ -84,8 +84,8 @@ No vulnerabilities reported with development dependencies omitted; `npm audit --
 
 ## Phase 2 — Context Behaviors
 
-Settings editing, the applied-settings summary, and local-storage persistence are implemented.  
-Phase 2 behavioral tests, lint, and production build pass locally; GitHub Actions verification remains pending.
+Phase 2 implementation is complete; settings editing, the applied-settings summary, and local-storage persistence are implemented.  
+All 14 behavioral tests, lint, and production build pass locally and in GitHub Actions.
 
 ### UML
 
@@ -117,6 +117,12 @@ The provider saves preferences under `todo-settings` and restores valid saved va
 
 The combined suite contains 14 tests.  
 Phase 2 checks cover draft versus applied preferences, local-storage save and restoration, completed-item visibility, page-size changes, navigation, and invalid saved preferences; `Todo.test.jsx`.
+
+### Phase 2 Submission Links
+
+- [Pull request: Context Methods](https://github.com/tonch-LIV/toDo_app/pull/2)
+- [Assignment branch README](https://github.com/tonch-LIV/toDo_app/blob/context-methods/README.md)
+- [GitHub Actions](https://github.com/tonch-LIV/toDo_app/actions)
 
 ## Changelog
 
