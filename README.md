@@ -82,6 +82,48 @@ No vulnerabilities reported with development dependencies omitted; `npm audit --
 - [Assignment branch README](https://github.com/tonch-LIV/toDo_app/blob/context-settings/README.md)
 - [GitHub Actions](https://github.com/tonch-LIV/toDo_app/actions)
 
+## Phase 2 — Context Behaviors
+
+Phase 2 implementation is complete; settings editing, the applied-settings summary, and local-storage persistence are implemented.  
+All 14 behavioral tests, lint, and production build pass locally and in GitHub Actions.
+
+### UML
+
+```mermaid
+flowchart TD
+  Root["main.jsx"] --> Provider["SettingsProvider: settings and saveSettings"]
+  Provider --> App["App: selected view"]
+  App --> Header["Header: Home and Settings navigation"]
+  Header -->|"select view"| App
+  App --> Todo["Todo: stays mounted when hidden"]
+  App --> Form["SettingsForm: editable draft"]
+  Todo --> List["List: filtering and pagination"]
+
+  Provider -.->|"settings"| List
+  Provider -.->|"settings and saveSettings"| Form
+  Form -->|"submit preferences"| Provider
+  Provider -->|"JSON.stringify on save"| Storage["localStorage: todo-settings"]
+  Storage -->|"JSON.parse in mount effect"| Provider
+  Provider -.-> Summary["Updated Settings card"]
+```
+
+### Settings Behavior
+
+`SettingsForm` edits draft preferences and applies them through `SettingsProvider.saveSettings`.  
+The provider saves preferences under `todo-settings` and restores valid saved values on mount.  
+`List` consumes the updated context for filtering and pagination.
+
+### Phase 2 Testing
+
+The combined suite contains 14 tests.  
+Phase 2 checks cover draft versus applied preferences, local-storage save and restoration, completed-item visibility, page-size changes, navigation, and invalid saved preferences; `Todo.test.jsx`.
+
+### Phase 2 Submission Links
+
+- [Pull request: Context Methods](https://github.com/tonch-LIV/toDo_app/pull/2)
+- [Assignment branch README](https://github.com/tonch-LIV/toDo_app/blob/context-methods/README.md)
+- [GitHub Actions](https://github.com/tonch-LIV/toDo_app/actions)
+
 ## Changelog
 
 - replaced starter application files with class starter code; `src/`.
@@ -95,3 +137,5 @@ No vulnerabilities reported with development dependencies omitted; `npm audit --
 - configured automated tests on pushes and pull requests; `.github/workflows/test.yml`.
 - excluded generated coverage reports from linting; `eslint.config.js`.
 - added lint and production build checks to CI; `.github/workflows/test.yml`.
+- added editable preferences and local-storage persistence; `SettingsProvider`, `SettingsForm`, `Header`, `App`.
+- added Phase 2 settings behavior tests; `Todo.test.jsx`.
